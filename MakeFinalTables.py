@@ -1,3 +1,95 @@
+from pathlib import Path
+
+import pandas as pd
+
+from stream_cat_config import FINAL_DIR, LOCAL_DIR
+
+
+CONTROL_FILE = Path("ControlTable_StreamCat.csv")
+FINAL_DIR = Path(FINAL_DIR)
+INPUT_FILE = FINAL_DIR / "Slope.parquet"
+EXCLUDE_FILE = Path(LOCAL_DIR) / "GreatLakesExcludeCOMIDs.parquet"
+
+
+def get_control_row(control, input_file):
+    rows = control[
+        (control["run"] == 1)
+        & (control["FullTableName"] == input_file.stem)
+    ]
+    if len(rows) != 1:
+        raise ValueError(
+            f"Expected one active control row for {input_file.stem}, found {len(rows)}"
+        )
+    return rows.iloc[0]
+
+
+def build_final_table(input_file, exclude_file, control_file):
+    table = pd.read_parquet(input_file)
+    control = pd.read_csv(control_file)
+    row = get_control_row(control, input_file)
+
+    if row.MetricType != "Mean":
+        raise ValueError(
+            f"Single-file processing currently supports Mean metrics, not {row.MetricType}"
+        )
+
+    append_metric = "" if row.AppendMetric == "none" else row.AppendMetric
+    metric_name = row.MetricName
+    cat_suffix = f"Cat{append_metric}"
+    ws_suffix = f"Ws{append_metric}"
+
+    required_columns = [
+        "COMID",
+        "CatAreaSqKm",
+        "CatPctFull",
+        "WsAreaSqKm",
+        "WsPctFull",
+        f"CatSum{append_metric}",
+        f"CatCount{append_metric}",
+        f"WsSum{append_metric}",
+        f"WsCount{append_metric}",
+    ]
+    missing_columns = [column for column in required_columns if column not in table]
+    if missing_columns:
+        raise KeyError(f"Missing required columns: {', '.join(missing_columns)}")
+
+    table[f"{metric_name}{cat_suffix}"] = (
+        table[f"CatSum{append_metric}"] / table[f"CatCount{append_metric}"]
+    )
+    table[f"{metric_name}{ws_suffix}"] = (
+        table[f"WsSum{append_metric}"] / table[f"WsCount{append_metric}"]
+    )
+
+    final = table[
+        [
+            "COMID",
+            "CatAreaSqKm",
+            "WsAreaSqKm",
+            "CatPctFull",
+            "WsPctFull",
+            f"{metric_name}{cat_suffix}",
+            f"{metric_name}{ws_suffix}",
+        ]
+    ].copy()
+
+    if exclude_file.exists():
+        excluded_comids = pd.read_parquet(exclude_file, columns=["COMID"])
+        final = final[~final["COMID"].isin(excluded_comids["COMID"])]
+
+    return final
+
+
+def main():
+    if not INPUT_FILE.is_file():
+        raise FileNotFoundError(f"Input parquet not found: {INPUT_FILE}")
+
+    final = build_final_table(INPUT_FILE, EXCLUDE_FILE, CONTROL_FILE)
+    final.to_parquet(INPUT_FILE, index=False)
+    print(f"Wrote {len(final):,} rows to {INPUT_FILE}")
+
+
+if __name__ == "__main__":
+    main()
 """
 Created on Jan 22, 2016
 Process landscape layers through NHDPlusV21 framework with
@@ -32,7 +124,7 @@ from stream_cat_config import(
     )
 
 control = "ControlTable_StreamCat.csv"
-FINAL_DIR = 'O:/PRIV/CPHEA/PESD/COR/CORFILES/Geospatial_Library_Projects/StreamCat/FTP_Staging/FinalTables'
+FINAL_DIR = 'O:/DATA/LAB/COR/Geospatial_Library_Projects/StreamCat/FTP_Staging/FinalTables'
 
 def build_stats(tbl, stats):
     if not stats:

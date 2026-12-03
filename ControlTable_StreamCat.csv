@@ -928,7 +928,7 @@ p_ags_2014,Continuous,p_ags_2014,2014,none,nlcd_2014.tif,,Agricultural Surplus,M
 p_ags_2015,Continuous,p_ags_2015,2015,none,nlcd_2015.tif,,Agricultural Surplus,Mean,1,0,0,0,,No,No,Yes,9/6/2024
 p_ags_2016,Continuous,p_ags_2016,2016,none,nlcd_2016.tif,,Agricultural Surplus,Mean,1,0,0,0,,No,No,Yes,9/6/2024
 p_ags_2017,Continuous,p_ags_2017,2017,none,nlcd_2017.tif,,Agricultural Surplus,Mean,1,0,0,0,,No,No,Yes,9/6/2024
-n_leg_1987,Continuous,n_leg_1987,1987,none,nlcd_1987.tif,,Legacy Agricultural Surplus1987,Mean,1,0,0,1,,No,No,Yes,9/6/2024
+n_leg_1987,Continuous,n_leg_1987,1987,none,nlcd_1987.tif,,Legacy Agricultural Surplus1987,Mean,1,0,0,0,,No,No,Yes,9/6/2024
 n_leg1988,Continuous,n_leg1988,1988,none,nlcd_1988.tif,,Legacy Agricultural Surplus,Mean,1,0,0,0,,No,No,Yes,9/6/2024
 n_leg1989,Continuous,n_leg1989,1989,none,nlcd_1989.tif,,Legacy Agricultural Surplus,Mean,1,0,0,0,,No,No,Yes,9/6/2024
 n_leg1990,Continuous,n_leg1990,1990,none,nlcd_1990.tif,,Legacy Agricultural Surplus,Mean,1,0,0,0,,No,No,Yes,9/6/2024
@@ -959,7 +959,7 @@ n_leg2014,Continuous,n_leg2014,2014,none,nlcd_2014.tif,,Legacy Agricultural Surp
 n_leg2015,Continuous,n_leg2015,2015,none,nlcd_2015.tif,,Legacy Agricultural Surplus,Mean,1,0,0,0,,No,No,Yes,9/6/2024
 n_leg2016,Continuous,n_leg2016,2016,none,nlcd_2016.tif,,Legacy Agricultural Surplus,Mean,1,0,0,0,,No,No,Yes,9/6/2024
 n_leg2017,Continuous,n_leg2017,2017,none,nlcd_2017.tif,,Legacy Agricultural Surplus,Mean,1,0,0,0,,No,No,Yes,9/6/2024
-p_leg_1987,Continuous,p_leg_1987,1987,none,nlcd_1987.tif,,Legacy Agricultural Surplus1987,Mean,1,0,0,1,,No,No,Yes,9/6/2024
+p_leg_1987,Continuous,p_leg_1987,1987,none,nlcd_1987.tif,,Legacy Agricultural Surplus1987,Mean,1,0,0,0,,No,No,Yes,9/6/2024
 p_leg1988,Continuous,p_leg1988,1988,none,nlcd_1988.tif,,Legacy Agricultural Surplus,Mean,1,0,0,0,,No,No,Yes,9/6/2024
 p_leg1989,Continuous,p_leg1989,1989,none,nlcd_1989.tif,,Legacy Agricultural Surplus,Mean,1,0,0,0,,No,No,Yes,9/6/2024
 p_leg1990,Continuous,p_leg1990,1990,none,nlcd_1990.tif,,Legacy Agricultural Surplus,Mean,1,0,0,0,,No,No,Yes,9/6/2024
@@ -1155,3 +1155,6 @@ wbsnsqkm2002,Continuous,wbsnsqkm_2002,2002,none,nlcd_2002.tif,,Agricultural Surp
 wbsnsqkm2007,Continuous,wbsnsqkm_2007,2007,none,nlcd_2007.tif,,Agricultural Surplus,Mean,1,0,0,0,,No,No,,
 wbsnsqkm2012,Continuous,wbsnsqkm_2012,2012,none,nlcd_2012.tif,,Agricultural Surplus,Mean,1,0,0,0,,No,No,,
 wbsnsqkm2017,Continuous,wbsnsqkm_2017,2017,none,nlcd_2017.tif,,Agricultural Surplus,Mean,1,0,0,0,,No,No,,
+rps_pop2020,Continuous,rps_pop2020,,none,2020_Dasymetric_Population_CONUS_V1_1.tif,,RPS_Pop,Mean,1,0,0,0,,No,No,,
+rps_pop2020,Continuous,rps_pop2020,,none,2020_Dasymetric_Population_CONUS_V1_1.tif,,RPS_Pop,Mean,1,0,0,0,,No,No,,
+Slope,Continuous,Slope,,none,slope_perc,,Slope,Mean,1,1,0,1,,Yes,yes,Yes,8/20/2020

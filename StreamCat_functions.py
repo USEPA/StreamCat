@@ -1053,22 +1053,28 @@ def createCatStats(
             hydrodir = "/".join(inZoneData.split("/")[:-2]) + "/NEDSnapshot"
             rpuList = []
             for subdirs in os.listdir(hydrodir):
-                elev = "%s/%s/elev_cm" % (hydrodir, subdirs)
+                # elev = "%s/%s/elev_cm" % (hydrodir, subdirs)
+                slp = "%s/%s/slope_perc" % (hydrodir, subdirs)
                 rpuList.append(subdirs[-3:])
-                print("working on " + elev)
-                outTable = out_dir + "/DBF_stash/zonalstats_elev%s.dbf" % (subdirs[-3:])
+                # print("working on " + elev)
+                # outTable = out_dir + "/DBF_stash/zonalstats_elev%s.dbf" % (subdirs[-3:])
+                print("working on " + slp)
+                outTable = out_dir + "/DBF_stash/zonalstats_slp%s.dbf" % (subdirs[-3:])
                 if not os.path.exists(outTable):
                     ZonalStatisticsAsTable(
-                        inZoneData, "VALUE", elev, outTable, "DATA", "ALL"
+                        # inZoneData, "VALUE", elev, outTable, "DATA", "ALL"
+                        inZoneData, "VALUE", slp, outTable, "DATA", "ALL"
                     )
             for count, rpu in enumerate(rpuList):
                 if count == 0:
-                    table = dbf2DF(f"{out_dir}/DBF_stash/zonalstats_elev{rpu}.dbf")
+                    # table = dbf2DF(f"{out_dir}/DBF_stash/zonalstats_elev{rpu}.dbf")
+                    table = dbf2DF(f"{out_dir}/DBF_stash/zonalstats_slp{rpu}.dbf")
                 else:
                     table = pd.concat(
                         [
                             table,
-                            dbf2DF(f"{out_dir}/DBF_stash/zonalstats_elev{rpu}.dbf"),
+                            # dbf2DF(f"{out_dir}/DBF_stash/zonalstats_elev{rpu}.dbf"),
+                            dbf2DF(f"{out_dir}/DBF_stash/zonalstats_slp{rpu}.dbf"),
                         ]
                     )
             if len(rpuList) > 1:

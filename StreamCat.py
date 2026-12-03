@@ -51,6 +51,7 @@ from stream_cat_config import (
     PCT_FULL_FILE_RP100,
 )
 
+
 from StreamCat_functions import (
     Accumulation,
     #accum_values,
@@ -88,6 +89,7 @@ if not os.path.exists(ACCUM_DIR):
 INPUTS = np.load(ACCUM_DIR +"/vpu_inputs.npy", allow_pickle=True).item()
 
 already_processed = []
+
 
 for _, row in ctl.query("run == 1").iterrows():
     #if row.Year is not None:
